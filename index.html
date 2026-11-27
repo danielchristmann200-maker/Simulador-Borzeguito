@@ -7,7 +7,7 @@
 <section class="card"><h2>Simule sua destinação</h2><p>Informe o imposto devido estimado — não é o valor a pagar nem o valor da restituição.</p>
 <label for="perfil">Quem vai destinar?</label><select id="perfil"><option value="pf">Pessoa Física (declaração completa)</option><option value="pj">Pessoa Jurídica (Lucro Real)</option></select>
 <label for="momento">Quando pretende destinar?</label><select id="momento"><option value="antes">Durante o ano (antecipadamente)</option><option value="declaracao">No momento da declaração</option></select>
-<label for="imposto">Imposto devido estimado (R$)</label><input id="imposto" inputmode="decimal" placeholder="Ex.: 10000">
+<label for="imposto" id="rotuloImposto">Imposto de Renda estimado (R$)</label><input id="imposto" inputmode="decimal" placeholder="Quanto você costuma ter que pagar de Imposto de Renda por ano, após o ajuste da declaração?"><p class="note" id="orientacaoImposto">Se não souber o valor exato, informe uma estimativa com base nas declarações anteriores.</p>
 <div class="result" aria-live="polite"><div>Estimativa ilustrativa</div><div class="big" id="valor">R$ 0,00</div><div id="detalhe">Informe o imposto devido para estimar.</div></div>
 <p class="note" id="alerta">Estimativa educativa. A destinação efetiva depende das regras vigentes, do enquadramento tributário e dos procedimentos do COMDICA. Confirme com seu contador e o Conselho antes de pagar.</p>
 </section>
@@ -23,6 +23,7 @@
 const el=id=>document.getElementById(id);
 function numero(s){s=(s||'').trim().replace(/\s/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');let n=Number(s);return Number.isFinite(n)&&n>0?n:0}
 function atualizar(){let perfil=el('perfil').value,m=el('momento').value,n=numero(el('imposto').value),rate=0,txt='';
+if(m==='declaracao'){el('rotuloImposto').textContent='Imposto devido total no ano (R$)';el('imposto').placeholder='Coloque aqui o valor total do seu imposto devido no ano.';el('orientacaoImposto').textContent='Informe o imposto devido total que consta na declaração, antes de descontar o imposto retido na fonte. Não informe apenas o saldo a pagar nem o valor da restituição.';}else{el('rotuloImposto').textContent='Imposto de Renda estimado (R$)';el('imposto').placeholder='Quanto você costuma ter que pagar de Imposto de Renda por ano, após o ajuste da declaração?';el('orientacaoImposto').textContent='Se não souber o valor exato, informe uma estimativa com base nas declarações anteriores. O resultado é apenas uma referência educativa.';}
 if(perfil==='pf'&&m==='antes'){rate=.06;txt='Até 6% (estimativa para destinação durante o ano; confirme o limite legal e as condições).'}
 else if(perfil==='pf'&&m==='declaracao'){rate=.03;txt='Até 3% na declaração para o Fundo da Criança e do Adolescente, conforme elegibilidade e limite global aplicável.'}
 else if(perfil==='pj'&&m==='antes'){rate=.01;txt='Até 1% do IRPJ devido para empresa tributada pelo Lucro Real, conforme regras do incentivo.'}
